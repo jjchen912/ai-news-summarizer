@@ -122,12 +122,22 @@ git push -u origin main
 - **工具：** Gemini API 用於執行階段的新聞摘要；ChatGPT 協助產生專案初稿（Python、網頁、README、測試、Actions）。
 - **使用方式：** 以提示詞要求模型使用繁體中文，輸出 `headline`、`summary`、`key_points`、`keywords`、`category` JSON，程式再驗證欄位格式。
 - **個人驗證紀錄（交作業前由本人更新）：**
-  - [ ] 我已在本機執行 `uv sync --locked`。
-  - [ ] 我已在本機執行 `uv run python src/main.py --mode ai`，確認真正呼叫 AI。
-  - [ ] 我已執行單元測試並記錄測試結果。
-  - [ ] 我已確認 Actions 執行成功，Pages 顯示「AI 真實生成」。
-  - [ ] 我已自己檢查摘要有無超出原文或捏造資訊。
-  - [ ] 我實際修改的檔案／原因：**（請本人填寫，不可虛構）**。
+
+- [x] 我已在 Windows CMD 執行 `uv sync --locked`，成功建立 Python 3.12 虛擬環境。
+- [x] 我已執行 `uv run python src/main.py --mode ai`，成功呼叫 Gemini API 並產生 JSON 新聞摘要。
+- [x] 我已確認 GitHub Actions 第 3 次執行成功（綠燈，3 分 55 秒）。
+- [x] 我已開啟 GitHub Pages，確認網站正常顯示 AI 真實生成的新聞摘要。
+- [x] 我已確認測試文章標示為虛構新聞，而非真實報導。
+- [x] 我已親自執行單元測試並確認全部通過。
+- [x] 我已逐項比對 AI 摘要與原文，確認沒有捏造資訊。
+  
+  
+- **實際修改的檔案／原因：**
+  1. `src/main.py`：原本 Gemini API 呼叫發生 TimeoutError，因此將 `timeout=60` 修改為 `timeout=180`，改善等待時間不足的問題。
+  2. `.env`：原本使用 `gemini-2.5-flash` 時出現 HTTP 404，因此改用 `gemini-3.5-flash-lite`，成功取得 AI 摘要。
+  3. `.github/workflows/deploy.yml`：GitHub Actions 最初仍使用舊版 Gemini 模型，導致部署失敗。我新增正確的模型設定，重新提交後，第 3 次 Actions 成功執行。
+  4. `docs/result.json`：實際執行 Python 程式，將原本示範結果更新為 Gemini 真實生成的 JSON 摘要。
+  
 
 ## 作品頁對應老師要求
 

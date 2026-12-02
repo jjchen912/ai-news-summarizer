@@ -55,7 +55,13 @@ uv run python -m http.server 8000 --directory docs</pre><p>在瀏覽器開啟 ht
     </section>
     <section class="section" id="ai"><div class="section-head"><div><div class="kicker">04 / AI disclosure</div><h2>AI 使用說明</h2></div></div><div class="two">
       <div class="card"><h3>使用了哪些工具？</h3><p><strong>Gemini API：</strong>在執行階段對新聞進行繁體中文摘要及 JSON 結構化輸出。</p><p style="margin-top:12px"><strong>ChatGPT：</strong>協助規劃初版 Python 程式、網站版型、測試與 README；程式與部署流程需由提交者自行實測及審查。</p></div>
-      <div class="card"><h3>自己做了哪些事？</h3><p>專案目前包含欄位格式檢查、三項重點數量驗證、API 金鑰保護、單元測試、示範模式與 Pages 自動部署。提交前應由作者親自運行測試、確認 GitHub Actions 綠燈，並在 README 的「個人驗證紀錄」如實填入實際操作、修改與觀察。</p></div></div>
+      <div class="card"><h3>自己做了哪些事？</h3><p>
+本專案初版由 ChatGPT 協助規劃與產生程式碼，我則負責實際執行、測試、修改及部署。開發過程中，我使用 Windows CMD 搭配 Python 3.12 和 uv 建立環境，設定 Gemini API Key，並成功產生包含新聞摘要、三大重點、關鍵字及分類的 JSON 資料。
+
+測試期間曾遇到 Gemini 模型 HTTP 404 及 API 連線逾時，因此我修改 src/main.py 的等待時間，並將模型改為 gemini-3.5-flash-lite。後續也修正 GitHub Actions 的模型設定，最後第 3 次 workflow 執行成功，GitHub Pages 網站正常上線。
+
+我已確認網站能顯示 AI 真實生成結果與時間戳，且測試新聞已標示為虛構內容。透過本次專案，我實際了解了 Python 呼叫 LLM、JSON 結構化輸出，以及 GitHub Actions 自動部署的流程。
+  </p></div></div>
     </section>
   </main>
   <footer class="footer">NewsLens · AI 新聞摘要系統 · 課程作品展示｜範例文本為虛構，不代表真實新聞</footer>
